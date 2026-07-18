@@ -1,0 +1,481 @@
+{% extends "base.html" %}
+
+{% block title %}Create Account — TubeChat AI{% endblock %}
+
+
+{% block content %}
+
+
+<main class="min-h-screen bg-slate-50 flex flex-col md:flex-row selection:bg-blue-600/10 selection:text-blue-600">
+
+
+
+    <!-- Left Pane -->
+
+    <div class="hidden md:flex md:w-1/2 bg-slate-900 relative overflow-hidden flex-col justify-between p-12 lg:p-16">
+
+
+        <!-- Background -->
+
+        <div class="absolute inset-0 opacity-30">
+
+            <div class="absolute -top-40 -right-40 w-96 h-96 bg-blue-500 rounded-full blur-[120px]"></div>
+
+            <div class="absolute bottom-10 left-10 w-72 h-72 bg-indigo-500 rounded-full blur-[100px]"></div>
+
+
+            <div class="absolute inset-0 
+            bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),
+            linear-gradient(to_bottom,#1e293b_1px,transparent_1px)]
+            bg-[size:4rem_4rem]
+            [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]">
+
+            </div>
+
+
+        </div>
+
+
+
+
+
+        <!-- Logo -->
+
+        <div class="relative z-10 flex items-center gap-2">
+
+
+            <div class="w-6 h-6 rounded-lg bg-blue-600 flex items-center justify-center shadow-md shadow-blue-500/20">
+
+                <span class="text-white font-black text-xs">
+                    T
+                </span>
+
+            </div>
+
+
+            <span class="text-white font-bold tracking-tight text-sm">
+
+                TubeChat AI
+
+            </span>
+
+
+        </div>
+
+
+
+
+
+
+
+
+        <!-- Message -->
+
+        <div class="relative z-10 max-w-md space-y-4">
+
+
+            <h2 class="text-3xl lg:text-4xl font-black text-white tracking-tight leading-tight">
+
+                Build your personal AI video library.
+
+            </h2>
+
+
+
+            <p class="text-slate-400 text-sm leading-relaxed">
+
+                Create your account and start converting YouTube videos into
+                searchable knowledge using AI, embeddings, and retrieval augmented generation.
+
+            </p>
+
+
+        </div>
+
+
+
+
+
+
+        <!-- Footer -->
+
+        <div class="relative z-10 flex items-center gap-6 text-[11px] font-mono text-slate-500 tracking-wider uppercase">
+
+
+            <span>TubeChat v1.0</span>
+
+            <span>•</span>
+
+            <span>AI Knowledge Engine</span>
+
+
+        </div>
+
+
+
+    </div>
+
+
+
+
+
+
+
+
+
+    <!-- Right Pane -->
+
+
+    <div class="flex-1 flex flex-col justify-center items-center px-6 py-12 bg-white md:bg-slate-50">
+
+
+
+        <div class="w-full max-w-sm space-y-8">
+
+
+
+
+
+            <!-- Header -->
+
+
+            <div class="space-y-2 text-center md:text-left">
+
+
+
+                <!-- Mobile Logo -->
+
+                <div class="flex md:hidden justify-center mb-6">
+
+
+                    <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center shadow-lg shadow-blue-500/20">
+
+
+                        <span class="text-white font-black text-lg">
+
+                            T
+
+                        </span>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+
+
+
+                <h1 class="text-3xl font-black text-slate-900 tracking-tight">
+
+                    Create account.
+
+                </h1>
+
+
+
+
+                <p class="text-sm text-slate-500">
+
+
+                    Already have an account?
+
+
+                    <a href="/signin"
+                    class="text-blue-600 hover:text-blue-700 font-semibold transition-colors">
+
+
+                        Sign in
+
+
+                    </a>
+
+
+                </p>
+
+
+
+            </div>
+
+
+
+
+
+
+
+
+
+            <!-- Signup Card -->
+
+
+            <div class="bg-white md:p-8 md:rounded-2xl 
+            md:shadow-[0_8px_30px_rgb(0,0,0,0.02)]
+            md:border md:border-slate-200/60 w-full">
+
+
+
+
+
+                <form action="/signup" method="POST" class="space-y-5">
+
+
+
+
+
+
+
+                    <!-- Name -->
+
+                    <div class="space-y-1.5">
+
+
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">
+
+                            Full Name
+
+                        </label>
+
+
+
+
+                        <input
+
+                        type="text"
+
+                        name="name"
+
+                        required
+
+                        placeholder="Your name"
+
+
+                        class="w-full px-4 py-3 
+                        bg-slate-50 
+                        border border-slate-200/80 
+                        rounded-xl 
+                        text-slate-800 
+                        placeholder:text-slate-400
+                        text-sm font-medium
+                        focus:outline-none
+                        focus:border-blue-500
+                        focus:bg-white
+                        transition-all duration-150">
+
+
+                    </div>
+
+
+
+
+
+
+
+
+
+                    <!-- Email -->
+
+
+                    <div class="space-y-1.5">
+
+
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">
+
+                            Email Address
+
+                        </label>
+
+
+
+
+
+                        <input
+
+                        type="email"
+
+                        name="email"
+
+                        required
+
+                        placeholder="name@example.com"
+
+
+                        class="w-full px-4 py-3 
+                        bg-slate-50 
+                        border border-slate-200/80 
+                        rounded-xl 
+                        text-slate-800
+                        placeholder:text-slate-400
+                        text-sm font-medium
+                        focus:outline-none
+                        focus:border-blue-500
+                        focus:bg-white
+                        transition-all duration-150">
+
+
+
+                    </div>
+
+
+
+
+
+
+
+
+
+
+                    <!-- Password -->
+
+
+                    <div class="space-y-1.5">
+
+
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">
+
+                            Password
+
+                        </label>
+
+
+
+
+                        <input
+
+                        type="password"
+
+                        name="password"
+
+                        required
+
+                        placeholder="Create password"
+
+
+                        class="w-full px-4 py-3 
+                        bg-slate-50 
+                        border border-slate-200/80
+                        rounded-xl
+                        text-slate-800
+                        placeholder:text-slate-400
+                        text-sm font-medium
+                        focus:outline-none
+                        focus:border-blue-500
+                        focus:bg-white
+                        transition-all duration-150">
+
+
+
+                    </div>
+
+
+
+
+
+
+
+
+
+
+                    <!-- Confirm Password -->
+
+
+                    <div class="space-y-1.5">
+
+
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">
+
+                            Confirm Password
+
+                        </label>
+
+
+
+
+                        <input
+
+                        type="password"
+
+                        name="confirm_password"
+
+                        required
+
+                        placeholder="Repeat password"
+
+
+                        class="w-full px-4 py-3 
+                        bg-slate-50 
+                        border border-slate-200/80
+                        rounded-xl
+                        text-slate-800
+                        placeholder:text-slate-400
+                        text-sm font-medium
+                        focus:outline-none
+                        focus:border-blue-500
+                        focus:bg-white
+                        transition-all duration-150">
+
+
+
+                    </div>
+
+
+
+
+
+
+
+
+
+
+                    <!-- Button -->
+
+
+                    <button type="submit"
+
+                    class="w-full 
+                    bg-blue-600 
+                    hover:bg-blue-700 
+                    text-white 
+                    font-semibold 
+                    text-sm 
+                    tracking-wide 
+                    py-3.5 
+                    rounded-xl 
+                    transition-all duration-150
+                    active:scale-[0.98]
+                    shadow-sm mt-2">
+
+
+                        Create TubeChat Account
+
+
+                    </button>
+
+
+
+
+                </form>
+
+
+
+            </div>
+
+
+
+
+
+        </div>
+
+
+
+    </div>
+
+
+
+
+
+</main>
+
+
+{% endblock %}
