@@ -64,7 +64,3 @@ def get_transcript(id:str):
 
 
     return final_transcript
-
-"https://youtu.be/rBa3QxQgrFw?si=BAFx_Oyq9slyDas8"
-
-print(get_transcript(id="rBa3QxQgrFw"))
