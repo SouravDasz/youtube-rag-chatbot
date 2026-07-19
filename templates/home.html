@@ -19,11 +19,12 @@
             </p>
             
             <!-- URL Input Form -->
-            <form action="/chat" method="GET" class="mt-10 max-w-xl mx-auto">
+            <form action="/chat" method="POST" class="mt-10 max-w-xl mx-auto" id="url-form">
                 <div class="relative flex items-center bg-white border-2 border-gray-200 rounded-full shadow-lg focus-within:border-blue-500 transition">
                     <input 
                         type="url" 
                         name="url" 
+                        id="url"
                         required
                         placeholder="Paste YouTube Video URL..." 
                         class="flex-grow pl-6 py-4 bg-transparent text-lg focus:outline-none"
@@ -57,4 +58,8 @@
         </div>
     </div>
 </section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{url_for('static',path='js/chat.js')}}"></script>
 {% endblock %}

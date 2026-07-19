@@ -1,6 +1,7 @@
 from fastapi import FastAPI,Request,Depends
 from app.utils.template import template
 from app.api.authenticaiton import router as auth_router
+from app.api.chat import router as chat_router
 from fastapi.staticfiles import StaticFiles
 from app.utils.db_connetion import Base,engine
 from app.services.dependencies import get_current_user
@@ -12,7 +13,7 @@ Base.metadata.create_all(bind=engine)
 
 app.mount("/static", StaticFiles(directory="static"), name="static")
 
-api_list=[auth_router]
+api_list=[auth_router, chat_router]
 
 for api in api_list:
     app.include_router(api)
