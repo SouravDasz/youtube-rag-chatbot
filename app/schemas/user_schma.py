@@ -5,3 +5,8 @@ class signup_schema(BaseModel):
     password:str
     confirm_password:str
     email:str
+
+
+class signin_schema(BaseModel):
+    email:str
+    password:str

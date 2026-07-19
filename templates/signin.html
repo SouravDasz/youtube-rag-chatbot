@@ -149,7 +149,7 @@
 
 
 
-                <form action="/signin" method="POST" class="space-y-5">
+                <form action="/account/signin" method="POST" class="space-y-5" id="signin-form">
 
 
 
@@ -361,4 +361,8 @@
 </main>
 
 
+{% endblock %}
+
+{% block scripts %}
+<script src="{{url_for('static',path='js/signin.js')}}"></script>
 {% endblock %}

@@ -28,6 +28,18 @@ form.addEventListener("submit", async function (event) {
 
     const result = await response.json();
 
-    alert(result.message)
+    if(response.ok){
+
+    showToast(result.message,"success");
+        setTimeout(() => {
+        window.location.href = "/account/signin";
+    }, 1500);
+
+    }
+    else{
+
+        showToast(result.message,"error");
+
+        }
 
 });

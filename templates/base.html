@@ -71,7 +71,7 @@
                 </a>
 
                 <!-- SIGN IN (Visible when logged out) -->
-                <a href="/login" id="signInBtn" class="text-gray-700 hover:text-primary font-medium text-sm transition">
+                <a href="/account/signin" id="signInBtn" class="text-gray-700 hover:text-primary font-medium text-sm transition">
                     Sign In
                 </a>
 
@@ -118,7 +118,25 @@
         {% block endcontent %}{% endblock %}
         {% endblock %}
     </main>
+<!-- Toast Notification -->
+<div id="toast"
+    class="fixed top-6 right-6 hidden z-[100] transform transition-all duration-300">
 
+    <div id="toastBox"
+        class="flex items-center gap-3 px-6 py-4 rounded-xl shadow-lg text-white min-w-[320px]">
+
+        <svg id="toastIcon"
+            class="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24">
+        </svg>
+
+        <p id="toastMessage" class="font-medium"></p>
+
+    </div>
+
+</div>
     <!-- ================= FOOTER ================= -->
     <footer class="bg-secondary text-gray-300 mt-auto border-t border-gray-700">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-2 md:grid-cols-4 gap-8">
@@ -215,6 +233,67 @@
             document.getElementById('userProfile').classList.add('hidden');
             closeDropdown();
         }
+
+function showToast(message, type="success") {
+
+    const toast = document.getElementById("toast");
+    const toastBox = document.getElementById("toastBox");
+    const toastMessage = document.getElementById("toastMessage");
+    const toastIcon = document.getElementById("toastIcon");
+
+
+    toastMessage.innerText = message;
+
+
+    if(type === "success"){
+
+        toastBox.className =
+        "flex items-center gap-3 px-6 py-4 rounded-xl shadow-lg text-white min-w-[320px] bg-green-500";
+
+        toastIcon.innerHTML =
+        `
+        <path stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        d="M5 13l4 4L19 7"/>
+        `;
+
+    }
+
+
+    else if(type === "error"){
+
+        toastBox.className =
+        "flex items-center gap-3 px-6 py-4 rounded-xl shadow-lg text-white min-w-[320px] bg-red-500";
+
+
+        toastIcon.innerHTML =
+        `
+        <path stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        d="M6 18L18 6M6 6l12 12"/>
+        `;
+
+    }
+
+
+    toast.classList.remove("hidden");
+
+
+    setTimeout(()=>{
+        toast.classList.add("translate-x-10");
+    },50);
+
+
+    setTimeout(()=>{
+
+        toast.classList.add("hidden");
+        toast.classList.remove("translate-x-10");
+
+    },3000);
+
+}
     </script>
     {% block scripts %}{% endblock %}
 
