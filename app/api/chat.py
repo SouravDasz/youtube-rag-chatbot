@@ -1,4 +1,4 @@
-from fastapi import APIRouter,Request
+from fastapi import APIRouter,Request,Depends
 from app.schemas.chat import URL_schema
 from app.services.transcript import get_video_id,get_transcript
 from app.services.transcript_split import create_time_chunk,create_document
@@ -15,6 +15,7 @@ from app.schemas.chat import ChatRequest
 from app.schemas.llm_answer_schema import AnswerSchema
 from app.services.documnets import get_documents
 from app.utils.template import template
+from app.services.dependencies import get_current_user
 import os
 import shutil
 import pickle
@@ -64,7 +65,7 @@ def clear_history_storage():
 
 
 @router.post("/video/process")
-def process_video(url_schema: URL_schema):
+def process_video(url_schema: URL_schema,user=Depends(get_current_user)):
 
     video_id = get_video_id(url_schema.url)
 
@@ -101,7 +102,8 @@ def process_video(url_schema: URL_schema):
 @router.get("/processing/{video_id}")
 def processing_page(
     request: Request,
-    video_id: str
+    video_id: str,
+    user=Depends(get_current_user)
 ):
 
     return template.TemplateResponse(
@@ -113,7 +115,7 @@ def processing_page(
 @router.get("/chat/{video_id}")
 def chat_page(
     request: Request,
-    video_id: str
+    video_id: str,user=Depends(get_current_user)
 ):
 
     return template.TemplateResponse(
