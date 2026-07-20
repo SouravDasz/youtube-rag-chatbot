@@ -1,0 +1,39 @@
+# FastAPI backend
+fastapi
+uvicorn[standard]
+python-multipart
+jinja2
+
+# Environment variables and config
+python-dotenv
+pydantic
+
+# Database
+sqlalchemy
+
+# LangChain + embeddings
+langchain
+langchain-community
+langchain-core
+chromadb
+sentence-transformers
+huggingface-hub
+transformers
+torch
+rank-bm25
+
+# LLM providers
+langchain-google-genai
+google-generativeai
+
+# YouTube transcript support
+youtube-transcript-api
+deep-translator
+
+# Authentication
+passlib[bcrypt]
+python-jose[cryptography]
+bcrypt
+
+# Production server
+gunicorn

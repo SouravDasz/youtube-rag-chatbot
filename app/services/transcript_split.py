@@ -1,5 +1,11 @@
 from langchain_core.documents import Document
 
+def seconds_to_timestamp(seconds):
+    total_seconds = int(seconds or 0)
+    hours = total_seconds // 3600
+    minutes = (total_seconds % 3600) // 60
+    remaining_seconds = total_seconds % 60
+    return f"{hours:02d}:{minutes:02d}:{remaining_seconds:02d}"
 
 def create_time_chunk(transcript, chunk_seconds=20):
     """
@@ -16,21 +22,21 @@ def create_time_chunk(transcript, chunk_seconds=20):
 
         
         if st_time is None:
-            st_time = line["start"]
+            st_time = line.get("starting", line.get("start", 0))
 
 
        
         current_chunk.append(line["text"])
 
 
-        current_time = line["start"]
+        current_time = line.get("starting", line.get("start", 0))
 
 
         
         if current_time - st_time >= chunk_seconds:
 
             chunks.append({
-                "start": st_time,
+                "start": seconds_to_timestamp(st_time),
                 "text": " ".join(current_chunk)
             })
 
@@ -44,7 +50,7 @@ def create_time_chunk(transcript, chunk_seconds=20):
     if current_chunk:
 
         chunks.append({
-            "start": st_time,
+            "start": seconds_to_timestamp(st_time),
             "text": " ".join(current_chunk)
         })
 

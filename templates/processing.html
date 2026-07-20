@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+Processing Video | TubeChat AI
+{% endblock %}
+
+
+
+{% block content %}
+
+<section class="min-h-screen bg-gray-50 flex items-center justify-center">
+
+
+<div class="bg-white max-w-lg w-full rounded-3xl shadow-lg p-10 text-center">
+
+
+    <!-- Loading -->
+
+    <div class="flex justify-center mb-8">
+
+        <div class="w-24 h-24 border-8 border-blue-100 border-t-blue-600 rounded-full animate-spin"></div>
+
+    </div>
+
+
+
+    <h1 class="text-3xl font-bold text-gray-900">
+
+        Processing Video
+
+    </h1>
+
+
+    <p class="text-gray-500 mt-3">
+
+        Creating your AI powered YouTube chatbot...
+
+    </p>
+
+
+
+    <!-- Steps -->
+
+
+    <div class="mt-10 space-y-5 text-left">
+
+
+        <div class="flex items-center gap-4">
+
+            <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600">
+
+                ✓
+
+            </div>
+
+
+            <p class="text-gray-700">
+
+                Extracting transcript
+
+            </p>
+
+
+        </div>
+
+
+
+
+        <div class="flex items-center gap-4">
+
+
+            <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600">
+
+                ✓
+
+            </div>
+
+
+            <p class="text-gray-700">
+
+                Creating time based chunks
+
+            </p>
+
+
+        </div>
+
+
+
+
+        <div class="flex items-center gap-4">
+
+
+            <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600">
+
+                ✓
+
+            </div>
+
+
+            <p class="text-gray-700">
+
+                Generating embeddings
+
+            </p>
+
+
+        </div>
+
+
+
+
+        <div class="flex items-center gap-4">
+
+
+            <div class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-400">
+
+                ...
+
+            </div>
+
+
+            <p class="text-gray-500">
+
+                Preparing chatbot
+
+            </p>
+
+
+        </div>
+
+
+
+    </div>
+
+
+
+    <p class="text-xs text-gray-400 mt-8">
+
+        Video ID: {{video_id}}
+
+    </p>
+
+
+</div>
+
+
+</section>
+
+
+{% endblock %}
+
+
+
+
+{% block scripts %}
+
+<script>
+
+setTimeout(()=>{
+
+    window.location.href =
+    "/chat/{{video_id}}";
+
+},3000);
+
+
+</script>
+
+{% endblock %}

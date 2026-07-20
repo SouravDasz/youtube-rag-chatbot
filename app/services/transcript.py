@@ -58,7 +58,7 @@ def get_transcript(id:str):
 
 
             final_transcript.append({
-                "start": line.start,
+                "starting": line.start,
                 "text": translated
             })
 

@@ -28,6 +28,10 @@ htmlcov/
 # Jupyter Notebook checkpoints
 .ipynb_checkpoints/
 
+# Project-generated data
+app/db/
+app/documents/
+
 # IDE settings
 .vscode/
 .idea/
